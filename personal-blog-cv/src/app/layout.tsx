@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-// Bật true để ẩn toàn bộ site và chỉ hiện trang "Incomming...".
+// Bật true để ẩn toàn bộ site và chỉ hiện trang "Incoming...".
 // Đổi về false để khôi phục giao diện cũ.
 const MAINTENANCE_MODE = true;
 
@@ -73,7 +73,7 @@ export default function RootLayout({
           }}
         >
           <h1 style={{ margin: 0, fontSize: "clamp(2rem, 6vw, 4rem)", fontWeight: 500 }}>
-            Incomming...
+            Incoming...
           </h1>
         </body>
       </html>

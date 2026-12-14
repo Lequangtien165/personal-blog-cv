@@ -14,6 +14,10 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+// Bật true để ẩn toàn bộ site và chỉ hiện trang "Incomming...".
+// Đổi về false để khôi phục giao diện cũ.
+const MAINTENANCE_MODE = true;
+
 const description =
   "Portfolio of Lê Quang Tiến, a System Engineer in Ho Chi Minh City focused on Linux and Windows operations, VMware ESXi, monitoring, troubleshooting, and infrastructure automation.";
 
@@ -45,7 +49,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f6f6f6",
+  themeColor: MAINTENANCE_MODE ? "#000000" : "#f6f6f6",
 };
 
 export default function RootLayout({
@@ -53,6 +57,29 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  if (MAINTENANCE_MODE) {
+    return (
+      <html lang="vi" className={interTight.variable}>
+        <body
+          style={{
+            margin: 0,
+            minHeight: "100vh",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "#000",
+            color: "#fff",
+            fontFamily: "var(--font-inter-tight), system-ui, sans-serif",
+          }}
+        >
+          <h1 style={{ margin: 0, fontSize: "clamp(2rem, 6vw, 4rem)", fontWeight: 500 }}>
+            Incomming...
+          </h1>
+        </body>
+      </html>
+    );
+  }
+
   return (
     <html lang="vi" className={`${interTight.variable} ${geistMono.variable}`}>
       <body>
